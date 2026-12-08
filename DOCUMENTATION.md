@@ -2,16 +2,19 @@
 
 You can see below the API reference of this module.
 
-### `open(url, options, callback)`
+### `open(url, options, callback)` <sup><small><kbd>function</kbd></small></sup>
+
 Opens the specified document.
 
 #### Params
 - **String** `url`: The page to open.
 - **Object** `options`: An object containing:
+
  - `include_jquery` (Boolean): If `false`, it will not re-inject jQuery on the page (default: `true`).
 - **Function** `callback`: The callback function.
 
-### `jQueryFn(ph, page, status)`
+### `jQueryFn(ph, page, status)` <sup><small><kbd>function</kbd></small></sup>
+
 This function creates the jQuery-like function.
 
 #### Params
@@ -22,7 +25,8 @@ This function creates the jQuery-like function.
 #### Return
 - **Function** The jQuery-like function.
 
-### `wrapElement(elm)`
+### `wrapElement(elm)` <sup><small><kbd>function</kbd></small></sup>
+
 Converts an jQueryInterface instance into jQuery-like function.
 
 #### Params
@@ -31,15 +35,18 @@ Converts an jQueryInterface instance into jQuery-like function.
 #### Return
 - **Function** The jQuery-like function.
 
-### `addJQueryMethod(cField)`
+### `addJQueryMethod(cField)` <sup><small><kbd>function</kbd></small></sup>
+
 Extends the jQueryInterface with new fields.
 
 #### Params
 - **Object** `cField`: An object containing:
+
  - `field` (String): The field name.
  - `type` (String): The field type (e.g. `function`).
 
-### `jQueryInterface(ph, page, status, args)`
+### `jQueryInterface(ph, page, status, args)` <sup><small><kbd>function</kbd></small></sup>
+
 This class provides a jQuery-like functionality, having an async interface.
 
 Instances of this class will have the jQuery methods, that will be used like this:
@@ -60,6 +67,14 @@ $(".my-class").text("text to set", function () {
 
 Note that as long the Phantom's `evaluate` method is async, all these methods will be async.
 
+Since `window` and `document` are not available in Node.js, pass them as strings:
+
+```js
+$("document").height(function (height) {
+  // Do something with the document height
+});
+```
+
 #### Params
 - **Phantom** `ph`: The Phantom object.
 - **PhantomPage** `page`: The Phantom page object.
@@ -69,18 +84,21 @@ Note that as long the Phantom's `evaluate` method is async, all these methods wi
 #### Return
 - **jQueryInterface** The jQuery async interface.
 
-### `eq(index, callback)`
+### `eq(index, callback)` <sup><small><kbd>function</kbd></small></sup>
+
 Get the element at specified index.
 
 #### Params
 - **Number** `index`: The index of the element.
 - **Function** `callback`: The callback function.
 
-### `each(callback, done)`
+### `each(callback, done)` <sup><small><kbd>function</kbd></small></sup>
+
 Iterate the elements.
 
 #### Params
 - **Function** `callback`: The callback function (called for each element).
+
     You can use it like this:
 
     ```js
